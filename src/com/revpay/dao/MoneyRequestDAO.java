@@ -6,7 +6,19 @@ import com.revpay.model.MoneyRequest;
 
 import java.sql.*;
 import com.revpay.config.DBConnection;
-
+/**
+ * LoanDAO
+ * -------
+ * Handles all loan-related database operations.
+ *
+ * Responsibilities:
+ * - Apply loan
+ * - Fetch loans
+ * - Update loan status and remaining amount
+ *
+ * Interacts with:
+ * - revpay_loans table
+ */
 public class MoneyRequestDAO {
 
 	// Create request

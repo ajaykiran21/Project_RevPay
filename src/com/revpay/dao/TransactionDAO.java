@@ -3,7 +3,37 @@ package com.revpay.dao;
 import java.sql.*;
 import com.revpay.config.DBConnection;
 
+/**
+ * TransactionDAO
+ * --------------
+ * Handles all transaction-related database operations.
+ *
+ * Responsibilities:
+ * - Save transactions
+ * - Fetch transaction history
+ * - Filter transactions
+ *
+ * Interacts with:
+ * - revpay_transactions table
+ */
 public class TransactionDAO {
+
+	
+	/**
+	 * Saves a transaction record.
+	 *
+	 * INPUT:
+	 * - int fromUserId
+	 * - int toUserId
+	 * - double amount
+	 * - String type
+	 *
+	 * PROCESS:
+	 * - Inserts transaction into database
+	 *
+	 * OUTPUT:
+	 * - Transaction recorded
+	 */
 
 	public void saveTransaction(int senderId, int receiverId, double amount,
 			String type) {
@@ -25,6 +55,20 @@ public class TransactionDAO {
 			e.printStackTrace();
 		}
 	}
+
+	
+	/**
+	 * Fetches transaction history for a user.
+	 *
+	 * INPUT:
+	 * - int userId
+	 *
+	 * PROCESS:
+	 * - Queries transactions where user is sender or receiver
+	 *
+	 * OUTPUT:
+	 * - Returns ResultSet of transactions
+	 */
 
 	public void viewTransactionHistory(int userId) {
 

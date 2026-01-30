@@ -6,5 +6,9 @@
 	<classpathentry kind="lib" path="C:/Users/matha/Downloads/ojdbc14.jar.zip"/>
 	<classpathentry kind="lib" path="C:/Users/matha/Downloads/ojdbc6.jar.zip"/>
 	<classpathentry kind="lib" path="C:/Users/matha/Downloads/log4j-1.2.17.jar"/>
+	<classpathentry kind="lib" path="C:/Users/matha/Downloads/hamcrest-core-1.3.jar"/>
+	<classpathentry kind="lib" path="C:/Users/matha/Downloads/mockito-core-1.10.19.jar"/>
+	<classpathentry kind="lib" path="C:/Users/matha/Downloads/cglib-nodep-3.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/matha/Downloads/objenesis-2.1.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

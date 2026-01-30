@@ -13,11 +13,44 @@ import com.revpay.service.NotificationService;
 import java.util.List;
 import java.util.ArrayList;
 
+
+/**
+ * MoneyRequestService
+ * -------------------
+ * Handles money request functionality.
+ *
+ * Features:
+ * - Request money from another user
+ * - View incoming requests
+ * - Accept or decline requests
+ *
+ * Money is transferred ONLY after acceptance.
+ */
+
 public class MoneyRequestService {
 
 	private static MoneyRequestDAO reqDAO = new MoneyRequestDAO();
 	private static WalletDAO walletDAO = new WalletDAO();
 	private static TransactionDAO txnDAO = new TransactionDAO();
+
+	
+	/**
+	 * Creates a money request from sender to receiver.
+	 *
+	 * INPUT:
+	 * - int senderId : Logged-in user's ID (who requests money).
+	 * - Scanner sc   : Reads receiver ID and amount.
+	 *
+	 * PROCESS:
+	 * - Validates receiver ID.
+	 * - Prevents self-request.
+	 * - Validates amount.
+	 * - Stores request in database.
+	 * - Sends notification to receiver.
+	 *
+	 * OUTPUT:
+	 * - Prints success or error message.
+	 */
 
 	// Request money
 	public static void requestMoney(int requesterId, Scanner sc) {
@@ -79,6 +112,24 @@ public class MoneyRequestService {
 
 		System.out.println("✅ Money request sent successfully");
 	}
+
+	
+	/**
+	 * Displays incoming money requests and allows action.
+	 *
+	 * INPUT:
+	 * - int userId : Logged-in user's ID.
+	 * - Scanner sc : Reads accept/decline choice.
+	 *
+	 * PROCESS:
+	 * - Fetches pending requests.
+	 * - Displays each request.
+	 * - Accept → transfers money.
+	 * - Decline → deletes request.
+	 *
+	 * OUTPUT:
+	 * - Prints action result.
+	 */
 
 	// View & manage incoming requests
 	public static void manageRequests(int userId, Scanner sc) {

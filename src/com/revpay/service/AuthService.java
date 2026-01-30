@@ -2,6 +2,7 @@ package com.revpay.service;
 
 import java.util.Scanner;
 
+
 import com.revpay.dao.BusinessProfileDAO;
 import com.revpay.dao.UserDAO;
 import com.revpay.dao.WalletDAO;
@@ -12,10 +13,74 @@ import com.revpay.util.ValidationUtil;
 import org.apache.log4j.Logger;
 import com.revpay.util.LogUtil;
 
+
+/**
+ * Registers a new user in the system.
+ *
+ * INPUT:
+ * - Scanner sc : Used to read user input from the console.
+ *   Takes the following details interactively:
+ *   - User Name
+ *   - Email
+ *   - Phone number
+ *   - Password
+ *   - User type (PERSONAL or BUSINESS)
+ *   - Security question answer
+ *
+ * PROCESS:
+ * - Validates all inputs (non-empty, format checks).
+ * - Checks if email or phone already exists in the database.
+ * - Creates a User object.
+ * - Saves user data using UserDAO.
+ * - Creates a wallet for the user.
+ * - If user type is BUSINESS, collects and saves business details.
+ *
+ * OUTPUT:
+ * - Prints success message with generated User ID if registration succeeds.
+ * - Prints error messages if validation or registration fails.
+ *
+ * DATABASE INTERACTION:
+ * - UserDAO.registerUser()
+ * - WalletDAO.createWallet()
+ * - BusinessProfileDAO.saveBusinessProfile() (only for BUSINESS users)
+ */
+
 public class AuthService {
 
 	private static UserDAO userDAO = new UserDAO();
 	private static final Logger logger = LogUtil.getLogger(AuthService.class);
+
+	
+	/**
+	 * Registers a new user in the system.
+	 *
+	 * INPUT:
+	 * - Scanner sc : Used to read user input from the console.
+	 *   Takes the following details interactively:
+	 *   - User Name
+	 *   - Email
+	 *   - Phone number
+	 *   - Password
+	 *   - User type (PERSONAL or BUSINESS)
+	 *   - Security question answer
+	 *
+	 * PROCESS:
+	 * - Validates all inputs (non-empty, format checks).
+	 * - Checks if email or phone already exists in the database.
+	 * - Creates a User object.
+	 * - Saves user data using UserDAO.
+	 * - Creates a wallet for the user.
+	 * - If user type is BUSINESS, collects and saves business details.
+	 *
+	 * OUTPUT:
+	 * - Prints success message with generated User ID if registration succeeds.
+	 * - Prints error messages if validation or registration fails.
+	 *
+	 * DATABASE INTERACTION:
+	 * - UserDAO.registerUser()
+	 * - WalletDAO.createWallet()
+	 * - BusinessProfileDAO.saveBusinessProfile() (only for BUSINESS users)
+	 */
 
 	public static void register(Scanner sc) {
 
@@ -217,6 +282,32 @@ public class AuthService {
 	}
 
 	
+	
+	/**
+	 * Authenticates an existing user and logs them into the system.
+	 *
+	 * INPUT:
+	 * - Scanner sc : Reads login credentials from the console.
+	 *   - Email OR Phone number
+	 *   - Password
+	 *
+	 * PROCESS:
+	 * - Validates credentials against the database.
+	 * - Fetches the corresponding User object using UserDAO.
+	 * - Determines user type (PERSONAL or BUSINESS).
+	 * - Redirects user to the appropriate menu using UserService.
+	 *
+	 * OUTPUT:
+	 * - Displays welcome message on successful login.
+	 * - Displays "Invalid credentials" on failure.
+	 *
+	 * DATABASE INTERACTION:
+	 * - UserDAO.login()
+	 *
+	 * FLOW:
+	 * AuthService → UserDAO → UserService
+	 */
+
 	//LOGIN METHOD
 	public static void login(Scanner sc) {
 
@@ -239,6 +330,35 @@ public class AuthService {
 			System.out.println("Invalid credentials");
 		}
 	}
+
+	
+	
+	
+	/**
+	 * Allows a user to reset their password using a security question.
+	 *
+	 * INPUT:
+	 * - Scanner sc : Reads input from the console.
+	 *   - User ID or Phone number
+	 *   - Security question answer
+	 *   - New password
+	 *
+	 * PROCESS:
+	 * - Verifies if the user exists.
+	 * - Fetches stored security answer from the database.
+	 * - Compares user-provided answer with stored answer.
+	 * - Validates new password.
+	 * - Updates password in the database.
+	 *
+	 * OUTPUT:
+	 * - Confirms password update on success.
+	 * - Displays appropriate error messages on failure.
+	 *
+	 * DATABASE INTERACTION:
+	 * - UserDAO.findUserIdForPasswordReset()
+	 * - UserDAO.getSecurityAnswerByUser()
+	 * - UserDAO.resetPassword()
+	 */
 
 	public static void forgotPassword(Scanner sc) {
 

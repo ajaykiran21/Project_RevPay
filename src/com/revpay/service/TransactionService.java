@@ -5,14 +5,66 @@ import com.revpay.dao.TransactionDAO;
 
 import com.revpay.dao.TransactionDAO;
 
+
+/**
+ * TransactionService
+ * ------------------
+ * This service class handles transaction history operations.
+ *
+ * Responsibilities:
+ * - Display transaction history for a user
+ * - Filter transactions by type
+ * - Filter transactions by amount range
+ *
+ * This class DOES NOT modify wallet balances.
+ * It only READS data using TransactionDAO.
+ */
+
 public class TransactionService {
 
 	private static TransactionDAO transactionDAO = new TransactionDAO();
 
+	
+	/**
+	 * Displays complete transaction history of a user.
+	 *
+	 * INPUT:
+	 * - int userId : ID of the logged-in user.
+	 *
+	 * PROCESS:
+	 * - Fetches all transactions where user is sender or receiver.
+	 * - Orders transactions by date (latest first).
+	 *
+	 * OUTPUT:
+	 * - Prints transaction details to console:
+	 *   - Transaction ID
+	 *   - From user
+	 *   - To user
+	 *   - Amount
+	 *   - Transaction type
+	 *   - Date
+	 */
+	
 	public static void showTransactionHistory(int userId) {
 		transactionDAO.viewTransactionHistory(userId);
 
 	}
+
+	
+	/**
+	 * Provides filtering options for user transaction history.
+	 *
+	 * INPUT:
+	 * - int userId : Logged-in user ID.
+	 * - Scanner sc : Reads filter choice from user.
+	 *
+	 * PROCESS:
+	 * - Displays filter menu.
+	 * - Based on user choice, calls specific filter method.
+	 *
+	 * OUTPUT:
+	 * - Displays filtered transaction records.
+	 */
 
 	public static void filterTransactions(int userId, Scanner sc) {
 

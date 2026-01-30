@@ -7,9 +7,35 @@ import org.apache.log4j.Logger;
 import com.revpay.service.WalletService;
 import com.revpay.util.LogUtil;
 import com.revpay.util.ExceptionLogger;
-
+/**
+ * WalletDAO
+ * ---------
+ * Handles all wallet-related database operations.
+ *
+ * Responsibilities:
+ * - Create wallet
+ * - Fetch balance
+ * - Update balance
+ *
+ * Interacts with:
+ * - revpay_wallets table
+ */
 public class WalletDAO {
 	private static final Logger logger = LogUtil.getLogger(WalletService.class);
+
+	
+	/**
+	 * Creates a wallet for a newly registered user.
+	 *
+	 * INPUT:
+	 * - int userId
+	 *
+	 * PROCESS:
+	 * - Inserts wallet with zero balance
+	 *
+	 * OUTPUT:
+	 * - Wallet created successfully
+	 */
 
 	public void createWallet(int userId) {
 
@@ -31,6 +57,20 @@ public class WalletDAO {
 			}
 		}
 	}
+	
+	/**
+	 * Creates a wallet for a newly registered user.
+	 *
+	 * INPUT:
+	 * - int userId
+	 *
+	 * PROCESS:
+	 * - Inserts wallet with zero balance
+	 *
+	 * OUTPUT:
+	 * - Wallet created successfully
+	 */
+
 
 	public double getBalance(int userId) {
 
@@ -59,6 +99,21 @@ public class WalletDAO {
 
 		return balance;
 	}
+	
+	/**
+	 * Updates wallet balance for a user.
+	 *
+	 * INPUT:
+	 * - int userId
+	 * - double newBalance
+	 *
+	 * PROCESS:
+	 * - Updates wallet balance in database
+	 *
+	 * OUTPUT:
+	 * - Balance updated successfully
+	 */
+
 
 	public boolean updateBalance(int userId, double balance) {
 

@@ -11,11 +11,41 @@ import com.revpay.model.Invoice;
 import java.sql.*;
 import com.revpay.config.DBConnection;
 
+
+/**
+ * InvoiceService
+ * --------------
+ * Handles invoice-related operations.
+ *
+ * Features:
+ * - Create invoice (business)
+ * - View invoices
+ * - Pay invoice (personal)
+ *
+ * Uses wallet, transaction, and notification services.
+ */
 public class InvoiceService {
 
 	private static InvoiceDAO invoiceDAO = new InvoiceDAO();
 	private static WalletDAO walletDAO = new WalletDAO();
 	private static TransactionDAO txnDAO = new TransactionDAO();
+
+	
+	/**
+	 * Creates an invoice for a customer.
+	 *
+	 * INPUT:
+	 * - int businessUserId : Business user ID
+	 * - Scanner sc         : Reads customer ID and amount
+	 *
+	 * PROCESS:
+	 * - Validates customer existence
+	 * - Creates invoice with status UNPAID
+	 * - Sends notification to customer
+	 *
+	 * OUTPUT:
+	 * - Invoice stored successfully
+	 */
 
 	// Create invoice
 	public static void createInvoice(int businessUserId, Scanner sc) {
@@ -85,6 +115,35 @@ public class InvoiceService {
 
 		System.out.println("✅ Invoice created successfully");
 	}
+	
+	
+	/**
+	 * Displays invoices created by a business user.
+	 *
+	 * INPUT:
+	 * - int businessUserId : Business user ID
+	 *
+	 * PROCESS:
+	 * - Fetches invoices from database
+	 *
+	 * OUTPUT:
+	 * - Prints invoice details
+	 */
+	
+	/**
+	 * Displays unpaid invoices for a customer.
+	 *
+	 * INPUT:
+	 * - int customerId : Logged-in personal user
+	 *
+	 * PROCESS:
+	 * - Fetches UNPAID invoices
+	 *
+	 * OUTPUT:
+	 * - Prints pending invoices
+	 */
+
+
 
 	// View invoices
 	// View invoices (business OR customer)
@@ -105,6 +164,26 @@ public class InvoiceService {
 					+ inv.getStatus());
 		}
 	}
+
+	
+	/**
+	 * Pays an invoice by transferring money.
+	 *
+	 * INPUT:
+	 * - int customerId : Logged-in user
+	 * - Scanner sc     : Reads invoice ID
+	 *
+	 * PROCESS:
+	 * - Validates invoice
+	 * - Checks wallet balance
+	 * - Transfers money
+	 * - Marks invoice PAID
+	 * - Saves INVOICE_PAYMENT transaction
+	 * - Sends notifications
+	 *
+	 * OUTPUT:
+	 * - Invoice payment success or error
+	 */
 
 	// Pay invoice
 	public static void payInvoice(int customerId, Scanner sc) {

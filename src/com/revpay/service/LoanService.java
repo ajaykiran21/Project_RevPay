@@ -9,11 +9,46 @@ import java.util.List;
 import com.revpay.model.*;
 import com.revpay.dao.*;
 
+/**
+ * LoanService
+ * -----------
+ * Handles all loan-related operations for BUSINESS users.
+ *
+ * Features:
+ * - Apply for a loan
+ * - View loan status
+ * - Repay approved loans
+ *
+ * This class interacts with:
+ * - LoanDAO (loan data)
+ * - WalletDAO (wallet balance)
+ * - TransactionDAO (transaction history)
+ * - NotificationService (alerts)
+ */
 public class LoanService {
 
 	private static LoanDAO loanDAO = new LoanDAO();
 	private static WalletDAO walletDAO = new WalletDAO();
 	private static TransactionDAO txnDAO = new TransactionDAO();
+
+	
+	/**
+	 * Allows a business user to apply for a loan.
+	 *
+	 * INPUT:
+	 * - int businessUserId : Logged-in business user ID
+	 * - Scanner sc         : Reads loan amount and purpose
+	 *
+	 * PROCESS:
+	 * - Takes loan amount and purpose
+	 * - Creates a Loan object
+	 * - Saves loan with status = APPLIED
+	 * - Sends notification to user
+	 *
+	 * OUTPUT:
+	 * - Loan application stored in database
+	 * - Success message shown
+	 */
 
 	// Apply for loan
 	public static void applyLoan(int businessUserId, Scanner sc) {
@@ -21,7 +56,7 @@ public class LoanService {
 		double amount;
 		String purpose;
 
-		// 🔹 LOAN AMOUNT VALIDATION
+		//  LOAN AMOUNT VALIDATION
 		while (true) {
 			System.out.print("Loan Amount: ");
 			String input = sc.nextLine();
@@ -42,7 +77,7 @@ public class LoanService {
 			}
 		}
 
-		// 🔹 PURPOSE VALIDATION
+		//  PURPOSE VALIDATION
 		while (true) {
 			System.out.print("Purpose: ");
 			purpose = sc.nextLine();
@@ -55,7 +90,7 @@ public class LoanService {
 			break;
 		}
 
-		// ✅ APPLY LOAN
+		//  APPLY LOAN
 		Loan loan = new Loan(businessUserId, amount, purpose);
 		loanDAO.applyLoan(loan);
 
@@ -65,7 +100,20 @@ public class LoanService {
 		System.out.println("✅ Loan applied successfully");
 	}
 
-	// View loan status
+	
+	/**
+	 * Displays all loans of a business user.
+	 *
+	 * INPUT:
+	 * - int businessUserId : Logged-in business user ID
+	 *
+	 * PROCESS:
+	 * - Fetches loans from database
+	 *
+	 * OUTPUT:
+	 * - Prints loan ID, amount, remaining amount, status
+	 */
+
 	// View loan status
 	public static void viewLoans(int businessUserId) {
 
@@ -82,12 +130,32 @@ public class LoanService {
 		}
 	}
 
+	
+	/**
+	 * Allows business user to repay an approved loan.
+	 *
+	 * INPUT:
+	 * - int businessUserId : Logged-in business user
+	 * - Scanner sc         : Reads loan ID and payment amount
+	 *
+	 * PROCESS:
+	 * - Validates loan ownership
+	 * - Validates remaining amount
+	 * - Deducts money from wallet
+	 * - Updates remaining loan amount
+	 * - Saves LOAN_PAYMENT transaction
+	 * - Sends notification
+	 *
+	 * OUTPUT:
+	 * - Loan repayment success or error message
+	 */
+
 	public static void payLoan(int businessUserId, Scanner sc) {
 
 		int loanId;
 		double payAmount;
 
-		// 🔹 LOAN ID VALIDATION
+		//  LOAN ID VALIDATION
 		while (true) {
 			System.out.print("Loan ID: ");
 			String input = sc.nextLine();
@@ -104,7 +172,7 @@ public class LoanService {
 			}
 		}
 
-		// 🔹 FETCH LOAN (ONLY OWN + NOT CLOSED)
+		//  FETCH LOAN (ONLY OWN + NOT CLOSED)
 		Loan loan = loanDAO.getLoanById(loanId, businessUserId);
 
 		if (loan == null) {
@@ -119,7 +187,7 @@ public class LoanService {
 
 		System.out.println("Remaining Amount: " + loan.getRemainingAmount());
 
-		// 🔹 PAYMENT AMOUNT VALIDATION
+		//  PAYMENT AMOUNT VALIDATION
 		while (true) {
 			System.out.print("Pay Amount: ");
 			String input = sc.nextLine();
@@ -145,7 +213,7 @@ public class LoanService {
 			}
 		}
 
-		// 🔹 UPDATE WALLET
+		// UPDATE WALLET
 		double balance = walletDAO.getBalance(businessUserId);
 
 		if (balance < payAmount) {
@@ -155,15 +223,15 @@ public class LoanService {
 
 		walletDAO.updateBalance(businessUserId, balance - payAmount);
 
-		// 🔹 UPDATE LOAN
+		// UPDATE LOAN
 		double newRemaining = loan.getRemainingAmount() - payAmount;
 		loanDAO.updateRemainingAmount(loanId, newRemaining);
 
-		// 🔹 SAVE TRANSACTION
+		// SAVE TRANSACTION
 		txnDAO.saveTransaction(businessUserId, businessUserId, payAmount,
 				"LOAN_REPAYMENT");
 
-		// 🔔 NOTIFICATION
+		//  NOTIFICATION
 		NotificationService.notifyUser(businessUserId, "Loan payment of "
 				+ payAmount + " successful");
 

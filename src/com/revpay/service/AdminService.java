@@ -2,9 +2,36 @@ package com.revpay.service;
 
 import java.util.Scanner;
 
+/**
+ * AdminService
+ * ------------
+ * Handles ADMIN authentication and menu operations.
+ *
+ * Features:
+ * - Admin login
+ * - View pending loans
+ * - Approve loans
+ * - Approve invoices
+ */
+
 public class AdminService {
 
 	private static final String ADMIN_PASSWORD = "admin123";
+
+	
+	/**
+	 * Authenticates admin user.
+	 *
+	 * INPUT:
+	 * - Scanner sc : Reads admin password
+	 *
+	 * PROCESS:
+	 * - Verifies password
+	 * - Redirects to admin menu
+	 *
+	 * OUTPUT:
+	 * - Admin login success or failure
+	 */
 
 	public static void adminLogin(Scanner sc) {
 
@@ -18,6 +45,20 @@ public class AdminService {
 			System.out.println("Invalid admin password");
 		}
 	}
+	
+	/**
+	 * Displays admin menu and handles admin actions.
+	 *
+	 * INPUT:
+	 * - Scanner sc : Reads admin menu choice
+	 *
+	 * PROCESS:
+	 * - Routes to loan approval or invoice approval services
+	 *
+	 * OUTPUT:
+	 * - Executes admin-selected action
+	 */
+
 
 	private static void adminMenu(Scanner sc) {
 

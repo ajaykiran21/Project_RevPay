@@ -7,7 +7,36 @@ import java.util.ArrayList;
 import com.revpay.config.DBConnection;
 import com.revpay.model.Invoice;
 
+
+/**
+ * InvoiceDAO
+ * ----------
+ * Handles all invoice-related database operations.
+ *
+ * Responsibilities:
+ * - Create invoice
+ * - Fetch invoices
+ * - Update invoice status
+ *
+ * Interacts with:
+ * - revpay_invoices table
+ */
 public class InvoiceDAO {
+
+	
+	
+	/**
+	 * Creates a new invoice.
+	 *
+	 * INPUT:
+	 * - Invoice invoice
+	 *
+	 * PROCESS:
+	 * - Inserts invoice with status UNPAID
+	 *
+	 * OUTPUT:
+	 * - Invoice stored
+	 */
 
 	public void createInvoice(Invoice inv) {
 
@@ -37,6 +66,20 @@ public class InvoiceDAO {
 	}
 
 	
+	/**
+	 * Fetches invoices for a user.
+	 *
+	 * INPUT:
+	 * - int userId
+	 *
+	 * PROCESS:
+	 * - Retrieves invoices where user is business or customer
+	 *
+	 * OUTPUT:
+	 * - List of invoices
+	 */
+
+	
 	public void markInvoicePaid(int invoiceId) {
 
 		String sql = "UPDATE revpay_invoices SET status = 'PAID' WHERE invoice_id = ?";
@@ -58,6 +101,20 @@ public class InvoiceDAO {
 			}
 		}
 	}
+
+	
+	/**
+	 * Fetches invoices for a user.
+	 *
+	 * INPUT:
+	 * - int userId
+	 *
+	 * PROCESS:
+	 * - Retrieves invoices where user is business or customer
+	 *
+	 * OUTPUT:
+	 * - List of invoices
+	 */
 
 	public List<Invoice> getInvoicesByUser(int userId) {
 

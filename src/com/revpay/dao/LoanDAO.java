@@ -11,7 +11,34 @@ import com.revpay.model.Loan;
 import java.util.List;
 import com.revpay.model.Loan;
 
+/**
+ * LoanDAO
+ * -------
+ * Handles all loan-related database operations.
+ *
+ * Responsibilities:
+ * - Apply loan
+ * - Fetch loans
+ * - Update loan status and remaining amount
+ *
+ * Interacts with:
+ * - revpay_loans table
+ */
 public class LoanDAO {
+
+	
+	/**
+	 * Marks an invoice as PAID.
+	 *
+	 * INPUT:
+	 * - int invoiceId
+	 *
+	 * PROCESS:
+	 * - Updates invoice status
+	 *
+	 * OUTPUT:
+	 * - Invoice marked as PAID
+	 */
 
 	public void applyLoan(Loan loan) {
 		Connection con = null;
@@ -40,6 +67,20 @@ public class LoanDAO {
 			}
 		}
 	}
+
+	
+	/**
+	 * Fetches all loans of a business user.
+	 *
+	 * INPUT:
+	 * - int businessUserId
+	 *
+	 * PROCESS:
+	 * - Queries loan table
+	 *
+	 * OUTPUT:
+	 * - List of loans
+	 */
 
 	public List<Loan> getLoansByUser(int businessUserId) {
 

@@ -7,9 +7,38 @@ import org.apache.log4j.Logger;
 import com.revpay.util.LogUtil;
 import com.revpay.util.ExceptionLogger;
 
-
+/**
+ * UserDAO
+ * -------
+ * Handles all database operations related to USERS.
+ *
+ * Responsibilities:
+ * - Insert new users
+ * - Authenticate users
+ * - Check duplicate email / phone
+ * - Password reset operations
+ *
+ * Interacts with:
+ * - revpay_users table
+ */
 public class UserDAO {
 	private static final Logger logger = LogUtil.getLogger(UserDAO.class);
+
+	
+	/**
+	 * Inserts a new user into the database.
+	 *
+	 * INPUT:
+	 * - User user : User object containing name, email, phone, password, type, security answer
+	 *
+	 * PROCESS:
+	 * - Inserts user record into revpay_users table
+	 * - Retrieves generated user_id using sequence
+	 *
+	 * OUTPUT:
+	 * - Returns generated user_id
+	 * - Returns 0 if registration fails
+	 */
 
 	public int registerUser(User user) {
 
@@ -19,7 +48,7 @@ public class UserDAO {
 		try {
 			con = DBConnection.getConnection();
 
-			// 1️⃣ Insert user
+			// 1 Insert user
 			String insertSql = "INSERT INTO revpay_users VALUES (revpay_user_seq.NEXTVAL, ?, ?, ?, ?, ?, ?)";
 
 			PreparedStatement ps = con.prepareStatement(insertSql);
@@ -31,7 +60,7 @@ public class UserDAO {
 			ps.setString(6, user.getSecurityAnswer());
 			ps.executeUpdate();
 
-			// 2️⃣ Get generated userId (same session)
+			// 2️ Get generated userId (same session)
 			Statement st = con.createStatement();
 			ResultSet rs = st
 					.executeQuery("SELECT revpay_user_seq.CURRVAL FROM dual");
@@ -56,8 +85,24 @@ public class UserDAO {
 			}
 		}
 
-		return userId; // 🔴 THIS IS IMPORTANT
+		return userId; 
 	}
+
+	
+	/**
+	 * Authenticates user using email or phone and password.
+	 *
+	 * INPUT:
+	 * - String input    : Email or phone number
+	 * - String password : User password
+	 *
+	 * PROCESS:
+	 * - Queries database for matching user
+	 *
+	 * OUTPUT:
+	 * - Returns User object if credentials are valid
+	 * - Returns null if invalid
+	 */
 
 	public User login(String input, String password) {
 
@@ -103,6 +148,21 @@ public class UserDAO {
 		return null;
 	}
 
+	
+	/**
+	 * Finds user ID using user ID or phone number.
+	 *
+	 * INPUT:
+	 * - String input : User ID or phone number
+	 *
+	 * PROCESS:
+	 * - Queries database for matching user
+	 *
+	 * OUTPUT:
+	 * - Returns user_id if found
+	 * - Returns 0 if not found
+	 */
+
 	public int findUserIdForPasswordReset(String input) {
 
 		String sql = "SELECT user_id FROM revpay_users WHERE user_id = ? OR phone = ?";
@@ -138,6 +198,21 @@ public class UserDAO {
 		return 0; // user not found
 	}
 
+	
+	/**
+	 * Retrieves security answer for a user.
+	 *
+	 * INPUT:
+	 * - int userId : User ID
+	 *
+	 * PROCESS:
+	 * - Fetches security answer from database
+	 *
+	 * OUTPUT:
+	 * - Returns security answer
+	 * - Returns null if not found
+	 */
+
 	public void resetPassword(int userId, String newPassword) {
 
 		String sql = "UPDATE revpay_users SET password = ? WHERE user_id = ?";
@@ -163,6 +238,23 @@ public class UserDAO {
 			}
 		}
 	}
+
+	
+	/**
+	 * Checks whether email or phone already exists.
+	 *
+	 * INPUT:
+	 * - String email
+	 * - String phone
+	 *
+	 * PROCESS:
+	 * - Queries database to check duplicates
+	 *
+	 * OUTPUT:
+	 * - Returns "EMAIL" if email exists
+	 * - Returns "PHONE" if phone exists
+	 * - Returns "NONE" if no duplicates
+	 */
 
 	public String checkEmailOrPhoneExists(String email, String phone) {
 
@@ -204,6 +296,21 @@ public class UserDAO {
 
 		return "NONE";
 	}
+
+	
+	/**
+	 * Finds user ID using user ID or phone number.
+	 *
+	 * INPUT:
+	 * - String input : User ID or phone number
+	 *
+	 * PROCESS:
+	 * - Queries database for matching user
+	 *
+	 * OUTPUT:
+	 * - Returns user_id if found
+	 * - Returns 0 if not found
+	 */
 
 	public String getSecurityAnswerByUser(int userId) {
 

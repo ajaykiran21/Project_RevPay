@@ -156,3 +156,17 @@ java.sql.SQLException: ORA-00001: unique constraint (SYSTEM.SYS_C004060) violate
 2026-01-30 09:33:20 INFO  com.revpay.service.AuthService - User registration started
 2026-01-30 09:34:57 INFO  com.revpay.service.AuthService - User registered successfully with ID: 6
 2026-01-30 09:36:21 INFO  com.revpay.service.AuthService - User login successful: 6
+2026-01-30 11:19:21 INFO  com.revpay.service.AuthService - User registration started
+2026-01-30 11:20:52 INFO  com.revpay.service.AuthService - User registration started
+2026-01-30 12:09:38 INFO  com.revpay.service.AuthService - User registration started
+2026-01-30 12:10:51 INFO  com.revpay.service.AuthService - User registered successfully with ID: 7
+2026-01-30 12:11:06 WARN  com.revpay.service.AuthService - Invalid login attempt with input: user#@gmail.com
+2026-01-30 12:11:20 INFO  com.revpay.service.AuthService - User login successful: 7
+2026-01-30 12:15:56 INFO  com.revpay.service.AuthService - User login successful: 7
+2026-01-30 12:57:33 INFO  com.revpay.service.AuthService - User registration started
+2026-01-30 12:59:23 INFO  com.revpay.service.AuthService - User registered successfully with ID: 8
+2026-01-30 12:59:58 INFO  com.revpay.service.AuthService - User login successful: 8
+2026-01-30 13:03:29 INFO  com.revpay.service.AuthService - User login successful: 8
+2026-01-30 15:26:54 INFO  com.revpay.service.AuthService - User registration started
+2026-01-30 15:28:35 INFO  com.revpay.service.AuthService - User registered successfully with ID: 9
+2026-01-30 15:28:58 INFO  com.revpay.service.AuthService - User login successful: 8

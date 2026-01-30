@@ -8,6 +8,20 @@ import com.revpay.dao.WalletDAO;
 
 public class LoanApprovalService {
 
+	
+	/**
+	 * Displays all loan applications waiting for approval.
+	 *
+	 * INPUT:
+	 * - None
+	 *
+	 * PROCESS:
+	 * - Fetches loans with status = APPLIED
+	 *
+	 * OUTPUT:
+	 * - Prints loan ID, business ID, amount
+	 */
+
 	public static void viewPendingLoans() {
 
 		String sql = "SELECT * FROM revpay_loans WHERE status='APPLIED'";
@@ -28,6 +42,24 @@ public class LoanApprovalService {
 			e.printStackTrace();
 		}
 	}
+
+	
+	/**
+	 * Approves a loan and credits money to business wallet.
+	 *
+	 * INPUT:
+	 * - Scanner sc : Reads loan ID
+	 *
+	 * PROCESS:
+	 * - Fetches loan details
+	 * - Updates loan status to APPROVED
+	 * - Adds loan amount to wallet
+	 * - Saves LOAN_CREDIT transaction
+	 * - Sends notification
+	 *
+	 * OUTPUT:
+	 * - Loan approved confirmation
+	 */
 
 	public static void approveLoan(Scanner sc) {
 

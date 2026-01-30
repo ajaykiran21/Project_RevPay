@@ -1,9 +1,23 @@
 package com.revpay.service;
 
+
+
 import java.sql.*;
 import java.util.Scanner;
 import com.revpay.config.DBConnection;
 
+
+/**
+ * LoanApprovalService
+ * -------------------
+ * Handles loan approval operations performed by ADMIN.
+ *
+ * Features:
+ * - View all pending loan applications
+ * - Approve loans
+ * - Credit approved loan amount to wallet
+ * - Save loan credit transaction
+ */
 public class InvoiceApprovalService {
 
 	public static void viewUnpaidInvoices() {
