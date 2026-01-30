@@ -1,0 +1,158 @@
+2026-01-29 14:35:49 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 14:36:41 INFO  com.revpay.service.AuthService - User registered successfully with ID: 54
+2026-01-29 15:41:54 INFO  com.revpay.service.AuthService - User login successful: 30
+2026-01-29 15:57:04 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 18:43:41 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 18:45:25 ERROR com.revpay.dao.UserDAO - Error in UserDAO
+java.sql.SQLException: Listener refused the connection with the following error:
+ORA-12505, TNS:listener does not currently know of SID given in connect descriptor
+The Connection descriptor used by the client was:
+localhost:1521:XE
+
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:112)
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:261)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:387)
+	at oracle.jdbc.driver.PhysicalConnection.<init>(PhysicalConnection.java:414)
+	at oracle.jdbc.driver.T4CConnection.<init>(T4CConnection.java:165)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:35)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:801)
+	at java.sql.DriverManager.getConnection(Unknown Source)
+	at java.sql.DriverManager.getConnection(Unknown Source)
+	at com.revpay.config.DBConnection.getConnection(DBConnection.java:14)
+	at com.revpay.dao.UserDAO.checkEmailOrPhoneExists(UserDAO.java:170)
+	at com.revpay.service.AuthService.register(AuthService.java:107)
+	at com.revpay.main.RevPayApp.main(RevPayApp.java:32)
+2026-01-29 18:46:21 ERROR com.revpay.dao.UserDAO - Error in UserDAO
+java.sql.SQLException: Listener refused the connection with the following error:
+ORA-12505, TNS:listener does not currently know of SID given in connect descriptor
+The Connection descriptor used by the client was:
+localhost:1521:XE
+
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:112)
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:261)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:387)
+	at oracle.jdbc.driver.PhysicalConnection.<init>(PhysicalConnection.java:414)
+	at oracle.jdbc.driver.T4CConnection.<init>(T4CConnection.java:165)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:35)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:801)
+	at java.sql.DriverManager.getConnection(Unknown Source)
+	at java.sql.DriverManager.getConnection(Unknown Source)
+	at com.revpay.config.DBConnection.getConnection(DBConnection.java:14)
+	at com.revpay.dao.UserDAO.registerUser(UserDAO.java:19)
+	at com.revpay.service.AuthService.register(AuthService.java:134)
+	at com.revpay.main.RevPayApp.main(RevPayApp.java:32)
+2026-01-29 18:46:21 ERROR com.revpay.service.AuthService - Registration failed
+2026-01-29 18:48:07 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 18:48:48 ERROR com.revpay.dao.UserDAO - Error in UserDAO
+java.sql.SQLException: Listener refused the connection with the following error:
+ORA-12505, TNS:listener does not currently know of SID given in connect descriptor
+The Connection descriptor used by the client was:
+localhost:1521:XE
+
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:112)
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:261)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:387)
+	at oracle.jdbc.driver.PhysicalConnection.<init>(PhysicalConnection.java:414)
+	at oracle.jdbc.driver.T4CConnection.<init>(T4CConnection.java:165)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:35)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:801)
+	at java.sql.DriverManager.getConnection(Unknown Source)
+	at java.sql.DriverManager.getConnection(Unknown Source)
+	at com.revpay.config.DBConnection.getConnection(DBConnection.java:14)
+	at com.revpay.dao.UserDAO.checkEmailOrPhoneExists(UserDAO.java:170)
+	at com.revpay.service.AuthService.register(AuthService.java:107)
+	at com.revpay.main.RevPayApp.main(RevPayApp.java:32)
+2026-01-29 18:53:21 ERROR com.revpay.dao.UserDAO - Error in UserDAO
+java.sql.SQLException: ORA-00001: unique constraint (SYSTEM.SYS_C004059) violated
+
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:112)
+	at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:331)
+	at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:288)
+	at oracle.jdbc.driver.T4C8Oall.receive(T4C8Oall.java:743)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:216)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java:955)
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1169)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3285)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeUpdate(OraclePreparedStatement.java:3368)
+	at com.revpay.dao.UserDAO.registerUser(UserDAO.java:31)
+	at com.revpay.service.AuthService.register(AuthService.java:134)
+	at com.revpay.main.RevPayApp.main(RevPayApp.java:32)
+2026-01-29 18:53:21 ERROR com.revpay.service.AuthService - Registration failed
+2026-01-29 18:53:40 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 18:54:14 INFO  com.revpay.service.AuthService - User registered successfully with ID: 62
+2026-01-29 18:54:31 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 18:56:03 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 18:57:12 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 18:57:47 INFO  com.revpay.service.AuthService - User registered successfully with ID: 63
+2026-01-29 18:58:11 WARN  com.revpay.service.AuthService - Invalid login attempt with input: 8106955351
+2026-01-29 18:58:34 INFO  com.revpay.service.AuthService - User login successful: 63
+2026-01-29 18:59:00 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 18:59:48 INFO  com.revpay.service.AuthService - User registered successfully with ID: 64
+2026-01-29 19:00:09 INFO  com.revpay.service.AuthService - User login successful: 63
+2026-01-29 19:03:01 WARN  com.revpay.service.AuthService - Invalid login attempt with input: 8106955351
+2026-01-29 19:03:18 INFO  com.revpay.service.AuthService - User login successful: 64
+2026-01-29 21:42:09 INFO  com.revpay.service.AuthService - User registration started
+2026-01-29 21:43:09 INFO  com.revpay.service.AuthService - User registered successfully with ID: 65
+2026-01-29 21:43:18 WARN  com.revpay.service.AuthService - Invalid login attempt with input: DS
+2026-01-29 21:44:11 INFO  com.revpay.service.AuthService - User login successful: 65
+2026-01-29 21:44:13 WARN  com.revpay.service.AuthService - Invalid menu input by userId=65
+2026-01-29 21:44:23 WARN  com.revpay.service.WalletService - Invalid amount input (non-numeric) by userId=65
+2026-01-30 00:22:29 ERROR com.revpay.dao.UserDAO - Error in UserDAO
+java.sql.SQLException: ORA-00001: unique constraint (SYSTEM.SYS_C004060) violated
+
+	at oracle.jdbc.driver.DatabaseError.throwSqlException(DatabaseError.java:112)
+	at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:331)
+	at oracle.jdbc.driver.T4CTTIoer.processError(T4CTTIoer.java:288)
+	at oracle.jdbc.driver.T4C8Oall.receive(T4C8Oall.java:743)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:216)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java:955)
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1169)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3285)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeUpdate(OraclePreparedStatement.java:3368)
+	at com.revpay.dao.UserDAO.registerUser(UserDAO.java:31)
+	at com.revpay.test.AuthServiceTest.testUserRegistration(AuthServiceTest.java:53)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:44)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:15)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:41)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:20)
+	at org.junit.runners.BlockJUnit4ClassRunner.runNotIgnored(BlockJUnit4ClassRunner.java:79)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:71)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:49)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:193)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:52)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:191)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:42)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:184)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:236)
+	at org.eclipse.jdt.internal.junit4.runner.JUnit4TestReference.run(JUnit4TestReference.java:50)
+	at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:38)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:467)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:683)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:390)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:197)
+2026-01-30 00:46:45 INFO  com.revpay.service.AuthService - User registration started
+2026-01-30 00:47:24 INFO  com.revpay.service.AuthService - User registered successfully with ID: 1
+2026-01-30 00:48:01 INFO  com.revpay.service.AuthService - User login successful: 1
+2026-01-30 00:57:41 INFO  com.revpay.service.AuthService - User login successful: 1
+2026-01-30 01:05:25 INFO  com.revpay.service.AuthService - User login successful: 1
+2026-01-30 01:07:49 WARN  com.revpay.service.WalletService - Invalid amount entered by user: -1.0
+2026-01-30 01:07:49 INFO  com.revpay.service.WalletService - Add money initiated. UserId=1, Amount=-1.0
+2026-01-30 01:08:37 INFO  com.revpay.service.AuthService - User registration started
+2026-01-30 01:09:46 INFO  com.revpay.service.AuthService - User registered successfully with ID: 2
+2026-01-30 01:10:01 INFO  com.revpay.service.AuthService - User login successful: 1
+2026-01-30 01:11:19 INFO  com.revpay.service.AuthService - User login successful: 2
+2026-01-30 01:13:44 WARN  com.revpay.service.AuthService - Invalid login attempt with input: a
+2026-01-30 01:14:01 INFO  com.revpay.service.AuthService - User login successful: 1
+2026-01-30 01:17:20 INFO  com.revpay.service.AuthService - User login successful: 2
+2026-01-30 01:19:54 INFO  com.revpay.service.AuthService - User login successful: 2
+2026-01-30 01:29:05 INFO  com.revpay.service.AuthService - User login successful: 2
+2026-01-30 01:39:37 INFO  com.revpay.service.AuthService - User login successful: 2
+2026-01-30 01:48:00 INFO  com.revpay.service.AuthService - User login successful: 2
+2026-01-30 01:51:21 INFO  com.revpay.service.AuthService - User login successful: 1
+2026-01-30 09:33:20 INFO  com.revpay.service.AuthService - User registration started
+2026-01-30 09:34:57 INFO  com.revpay.service.AuthService - User registered successfully with ID: 6
+2026-01-30 09:36:21 INFO  com.revpay.service.AuthService - User login successful: 6

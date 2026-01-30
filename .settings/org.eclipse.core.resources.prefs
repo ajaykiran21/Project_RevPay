@@ -1,0 +1,16 @@
+#Fri Jan 30 01:57:00 IST 2026
+eclipse.preferences.version=1
+encoding//src/com/revpay/dao/UserDAO.java=UTF-8
+encoding//src/com/revpay/main/RevPayApp.java=UTF-8
+encoding//src/com/revpay/model/Loan.java=UTF-8
+encoding//src/com/revpay/service/AdminService.java=UTF-8
+encoding//src/com/revpay/service/AuthService.java=UTF-8
+encoding//src/com/revpay/service/InvoiceApprovalService.java=UTF-8
+encoding//src/com/revpay/service/InvoiceService.java=UTF-8
+encoding//src/com/revpay/service/LoanApprovalService.java=UTF-8
+encoding//src/com/revpay/service/LoanService.java=UTF-8
+encoding//src/com/revpay/service/MoneyRequestService.java=UTF-8
+encoding//src/com/revpay/service/TransactionService.java=UTF-8
+encoding//src/com/revpay/service/UserService.java=UTF-8
+encoding//src/com/revpay/service/WalletService.java=UTF-8
+encoding//src/com/revpay/test/AuthServiceTest.java=UTF-8
